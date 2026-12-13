@@ -1,0 +1,22 @@
+{
+  "name": "LiteForge Free Cloud Vision Agent",
+  "image": "https://microsoft.com",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "resolution": "1280x720x16"
+    }
+  },
+  "forwardPorts":,
+  "portsAttributes": {
+    "6080": {
+      "label": "Cloud Screen (noVNC)",
+      "onAutoForward": "openBrowser"
+    },
+    "3005": {
+      "label": "Vision Bridge URL",
+      "visibility": "public"
+    }
+  },
+  "postCreateCommand": "pip install fastapi uvicorn pyautogui pillow mss pydantic python-xlib && sudo apt-get update && sudo apt-get install -y chromium",
+  "postStartCommand": "DISPLAY=:1 nohup python vision_agent.py > agent.log 2>&1 & DISPLAY=:1 nohup chromium --no-sandbox --disable-gpu --window-size=1280,720 https://roblox.com > browser.log 2>&1 &"
+}
