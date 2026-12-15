@@ -1,7 +1,9 @@
 {
   "name": "LiteForge Cloud Vision Agent",
   "features": {
-    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "resolution": "1280x720x24"
+    }
   },
   "forwardPorts":,
   "portsAttributes": {
